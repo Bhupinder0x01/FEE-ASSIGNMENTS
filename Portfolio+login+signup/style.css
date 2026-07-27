@@ -1,0 +1,223 @@
+:root {
+  /* Tells the browser the site supports both modes */
+  color-scheme: light dark; 
+  
+  /* Define custom properties using light-dark(lightColor, darkColor) */
+  --bg-color: light-dark(#ffffff, #121212);
+  --text-color: light-dark(#333333, #ffffff);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+#skills{
+    color: rgb(241, 199, 10);
+    box-shadow: #fcfcfc;
+}
+#top{
+    text-align: center;
+    color: rgb(1, 1, 1);
+     text-shadow: 
+    0 0 5px #fff,
+    0 0 10px #fff,
+    0 0 20px #a39ea1,
+    0 0 40px #7d797b,
+    0 0 80px #252424;
+     border: 2px solid #ddd5d5;    /* Defines thickness, style, and color */
+    border-radius: 8px;           /* Curves the corners */
+    padding: 10px 15px;           /* Adds space between the text and the border */
+    /* display: inline-block; */
+
+    
+
+}
+/*  table  */
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin: 20px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+
+    /* Animation */
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+th,
+td {
+    padding: 12px 15px;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+thead th {
+    background-color: #000;
+    color: #ffffff;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #dddddd;
+    transition: all 0.3s ease;
+}
+
+/* Zebra striping */
+tbody tr:nth-child(even) {
+    background-color: #f3f3f3;
+}
+
+/* Row Hover */
+tbody tr:hover {
+    background-color: #dff6ff;
+    transform: scale(1.01);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Cell Hover */
+tbody td:hover {
+    color: #0077ff;
+    font-weight: bold;
+}
+
+/* Header Hover */
+thead th:hover {
+    background-color: #222;
+}
+
+/* Fade In Animation */
+/* @keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}tbody tr {
+    opacity: 0;
+    animation: rowFade 0.6s ease forwards;
+}
+
+tbody tr:nth-child(1) { animation-delay: 0.1s; }
+tbody tr:nth-child(2) { animation-delay: 0.2s; }
+tbody tr:nth-child(3) { animation-delay: 0.3s; }
+tbody tr:nth-child(4) { animation-delay: 0.4s; }
+tbody tr:nth-child(5) { animation-delay: 0.5s; }
+tbody tr:nth-child(6) { animation-delay: 0.6s; }
+tbody tr:nth-child(7) { animation-delay: 0.7s; }
+tbody tr:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes rowFade {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Highlight row on hover */
+/* tbody tr:hover {
+  background-color: #f1f1f1;
+  font-weight: bold; */
+/* } */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+}
+
+
+.nav-card {
+    text-decoration: none;
+    color: rgb(1, 1, 1);
+    background: white;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    padding: 2px 2px;
+    min-width: 80px;
+    text-align: center;
+    font-weight: bold;
+
+    
+    text-shadow:
+        0 0 5px #a8a7a7,
+        0 0 10px #04060a,
+        0 0 20px #c5c3c5;
+
+
+}
+
+/* .rainbow-text {
+  background: linear-gradient(
+    90deg, 
+    #ff0000, #ff7f00, #ffff00, 
+    #00ff00, #0000ff, #4b0082, #8b00ff
+  );
+  background-size: 400%;
+  
+  /* Clip the background so it only shows within the text letters */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  /* Animate the gradient background position */
+  animation: run-rainbow 5s linear infinite;
+  
+  /* Styling for a bold, kid-friendly look */
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+@keyframes run-rainbow {
+  0% {
+    background-position: 0%;
+  }
+  100% {
+    background-position: 100%;
+  }
+} */
+
+
+
+.about-container {
+    display: flex;
+    justify-content: space-between; */
+    align-items: flex-start;
+    gap: 25px;
+    flex-wrap: wrap;   
+    margin: 20px 0;
+}
+
+.about-box,
+.info-box {
+    flex: 1;
+    min-width: 280px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgb(198, 175, 175);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+}
+
+.about-box:hover,
+.info-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.info-box h3 {
+    margin-top: 0;
+}
+/* creaete a login page with login and pass and make it show something when i hovwe on the box of login and pass like password should  8 char and when we scroll the background image is fixed but the over thre top thing moves */
