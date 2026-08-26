@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ===========================
+   BODY
+=========================== */
+
+body{
+    background:#f2f2f2;   /* Fallback if video doesn't exist */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+
+
+#bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+    z-index:-1;
+}
+
+
+.login-box{
+    width:350px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 20px rgba(0,0,0,.25);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+/* Signup */
+
+.signup{
+    text-align:center;
+    margin-top:18px;
+}
+
+.signup a{
+    color:#007bff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.signup a:hover{
+    text-decoration:underline;
+}
+
+.chat-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#28a745;
+    color:white;
+    padding:14px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.chat-btn:hover{
+    background:#1f8a37;
+}
+
+
+
+.chat-box{
+    position:fixed;
+    bottom:80px;
+    right:20px;
+    width:320px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+    display:none;
+    overflow:hidden;
+}
+
+.chat-header{
+    background:#28a745;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:bold;
+}
+
+.chat-body{
+    height:250px;
+    overflow-y:auto;
+    background:#f5f5f5;
+    padding:15px;
+}
+
+.message{
+    background:#e6e6e6;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:10px;
+    width:fit-content;
+}
+
+.user{
+    background:#cce5ff;
+    margin-left:auto;
+}
+
+.chat-footer{
+    display:flex;
+    gap:8px;
+    padding:10px;
+    border-top:1px solid #ddd;
+}
+
+.chat-footer input{
+    flex:1;
+    margin:0;
+}
+
+.chat-footer button{
+    width:80px;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="background.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="login-box">
+
+    <h2>Login</h2>
+
+<form id="loginForm">
+
+    <input
+        type="email"
+        id="loginEmail"
+        placeholder="Email"
+        required>
+
+    <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+        required>
+
+    <button type="submit">Login</button>
+
+</form>
+
+    <div class="signup">
+        Don't have an account?
+        <a href="signup.html">Sign Up</a>
+    </div>
+
+</div>
+
+<!-- Chat Button -->
+
+<div class="chat-btn" onclick="toggleChat()">
+    Chat
+</div>
+
+
+
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+        Customer Support
+        <span style="cursor:pointer;" onclick="toggleChat()">✖</span>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="message">
+            Hello! How can we help you today?
+        </div>
+    </div>
+
+    <div class="chat-footer">
+        <input type="text" id="msg" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+
+const video=document.getElementById("bg-video");
+
+
+video.onerror=function(){
+    video.style.display="none";
+};
+
+function toggleChat(){
+
+    let chat=document.getElementById("chatBox");
+
+    chat.style.display=(chat.style.display==="block")?"none":"block";
+
+}
+
+function sendMessage(){
+
+    let input=document.getElementById("msg");
+    let text=input.value.trim();
+
+    if(text==="") return;
+
+    let chat=document.getElementById("chatBody");
+
+    let user=document.createElement("div");
+    user.className="message user";
+    user.innerHTML=text;
+    chat.appendChild(user);
+
+    let reply=document.createElement("div");
+    reply.className="message";
+    reply.innerHTML="Thanks for your message! Our team will contact you soon.";
+    chat.appendChild(reply);
+
+    input.value="";
+    chat.scrollTop=chat.scrollHeight;
+
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if(user == null){
+        alert("No account found.\nPlease sign up first.");
+        return;
+    }
+
+    if(email === user.email && password === user.password){
+
+        alert("Login Successful!");
+
+        window.location.href = "page.html";
+
+    }else{
+
+        alert("Incorrect Email or Password");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
